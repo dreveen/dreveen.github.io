@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-page="inner">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Golden shell | Dreveen</title>
+  <meta name="description" content="A hidden page by Denise Guadagnuolo.">
+  <meta name="theme-color" content="#0a0406"><meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0406'/><text x='50' y='70' font-size='64' text-anchor='middle' fill='%23c9a87a' font-family='serif' font-style='italic'>D</text></svg>">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=320">
+  <link rel="stylesheet" href="followers.css?v=2">
+</head>
+<body>
+  <header class="site-nav">
+    <a class="logo" href="index.html">Dreveen</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="lang" type="button" aria-label="Language: English. Switch to Italian"><span data-l="en" class="on">EN</span><i>/</i><span data-l="it">IT</span></button>
+    <nav class="links" id="menu">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="games.html">Games</a>
+      <a href="contacts.html">Contacts</a>
+    </nav>
+  </header>
+
+  <main class="page ig">
+    <p class="eyebrow reveal" data-en="The golden shell" data-it="La conchiglia d'oro">The golden shell</p>
+    <h1 class="display reveal" style="--d:.1s"><span data-en="Who doesn't" data-it="Chi non">Who doesn't</span> <span class="shift metal" data-en="follow back" data-it="ti segue">follow back</span></h1>
+    <p class="lead reveal" style="--d:.3s" data-en="Upload your Instagram data and see which of the profiles you follow don't follow you. Everything stays on your device: nothing is sent anywhere." data-it="Carica i tuoi dati di Instagram e guarda quali profili che segui non ti seguono. Tutto resta sul tuo dispositivo: non viene inviato niente.">Upload your Instagram data and see which of the profiles you follow don't follow you. Everything stays on your device: nothing is sent anywhere.</p>
+
+    <label class="glass ig-drop reveal" id="igDrop">
+      <input type="file" id="igFiles" multiple accept=".zip,.json,.html">
+      <b data-en="Choose the files" data-it="Scegli i file">Choose the files</b>
+      <span data-en="the .zip from Instagram, or the files followers_1, followers_2... and following (JSON), all together" data-it="lo .zip di Instagram, oppure i file followers_1, followers_2... e following (JSON), tutti insieme">the .zip from Instagram, or the files followers_1, followers_2... and following (JSON), all together</span>
+    </label>
+    <p class="ig-status" id="igStatus" role="status"></p>
+
+    <section id="igResult" hidden>
+      <div class="fd-stats">
+        <div class="glass fd-stat"><b id="igNFollowing">0</b><span data-en="you follow" data-it="segui">you follow</span></div>
+        <div class="glass fd-stat"><b id="igNFollowers">0</b><span data-en="follow you" data-it="ti seguono">follow you</span></div>
+        <div class="glass fd-stat"><b id="igNNot">0</b><span data-en="don't follow you back" data-it="non ti seguono">don't follow you back</span></div>
+      </div>
+      <h2 class="section-title"><span data-en="They don't " data-it="Non ti ">They don't </span><span class="metal" data-en="follow you" data-it="seguono">follow you</span></h2>
+      <p class="fd-p" data-en="Instagram also lists some deactivated profiles, and no web page is allowed to check them for you. Open a profile: if it says it is not available, press “Gone” and it stays hidden, also next time." data-it="Instagram mette in elenco anche profili disattivati, e nessuna pagina web può controllarli al posto tuo. Apri un profilo: se dice che non è disponibile, premi “Non esiste” e resta nascosto, anche la prossima volta.">Instagram also lists some deactivated profiles, and no web page is allowed to check them for you. Open a profile: if it says it is not available, press “Gone” and it stays hidden, also next time.</p>
+      <input type="search" id="igSearch" class="ig-search" aria-label="Search" placeholder="Search…">
+      <ul class="ig-list" id="igList"></ul>
+      <p class="ig-status" id="igHiddenInfo"></p>
+      <button type="button" class="btn" id="igShowGone" hidden></button>
+    </section>
+
+    <h2 class="section-title reveal"><span data-en="How to get " data-it="Come avere ">How to get </span><span class="metal" data-en="the files" data-it="i file">the files</span></h2>
+    <dl class="fd-def reveal">
+      <div><dt data-en="1 · Ask Instagram" data-it="1 · Chiedi a Instagram">1 · Ask Instagram</dt><dd data-en="In Instagram open Accounts Center, then “Your information and permissions”, then “Download your information” (or “Export your information”)." data-it="In Instagram apri il Centro gestione account, poi “Le tue informazioni e autorizzazioni”, poi “Scarica le tue informazioni” (o “Esporta le tue informazioni”).">In Instagram open Accounts Center, then “Your information and permissions”, then “Download your information” (or “Export your information”).</dd></div>
+      <div><dt data-en="2 · Only what is needed" data-it="2 · Solo quello che serve">2 · Only what is needed</dt><dd data-en="Choose only “Followers and following”, period “All time”, format JSON." data-it="Scegli solo “Follower e account seguiti”, periodo “Sempre”, formato JSON.">Choose only “Followers and following”, period “All time”, format JSON.</dd></div>
+      <div><dt data-en="3 · Upload it here" data-it="3 · Caricalo qui">3 · Upload it here</dt><dd data-en="When Instagram tells you it is ready, download the .zip and choose it above, as it is." data-it="Quando Instagram ti avvisa che è pronto, scarica lo .zip e sceglilo qui sopra, così com'è.">When Instagram tells you it is ready, download the .zip and choose it above, as it is.</dd></div>
+    </dl>
+
+    <a class="row reveal" href="ocean.html" style="margin-top: clamp(50px, 8vw, 90px); border-top: 1px solid var(--line);"><span class="n">&larr;</span><span class="t" data-en="Back" data-it="Indietro">Back</span><span class="d" data-en="Return to the sea" data-it="Torna al mare">Return to the sea</span></a>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="year">2026</span> Denise Guadagnuolo</span>
+    <nav aria-label="Social">
+      <a href="https://github.com/dreveen" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/dreveen" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/dreveen" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </footer>
+  <script src="i18n.js?v=311"></script>
+  <script src="followers.js?v=4"></script>
+  <script src="script.js?v=311"></script>
+</body>
+</html>

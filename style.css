@@ -1735,3 +1735,7 @@ html[data-bg="ocean"] main.sea { position: fixed; inset: 0; padding: 0; margin: 
 .sea-line { position: absolute; left: 30px; bottom: max(26px, env(safe-area-inset-bottom)); margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1rem, 1.8vw, 1.35rem); color: #d9f3fb; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95); }
 /* gold gradient text is clipped to its background: a text-shadow would paint over it and muddy it */
 .metal, main.page .display .metal, main.page .section-title .metal { text-shadow: none; }
+/* invisible link over the golden shell of the seabed */
+.sea-shell { position: absolute; width: 84px; height: 70px; margin: -35px 0 0 -42px; border-radius: 50%; pointer-events: auto; cursor: pointer; }
+.sea-shell:focus-visible { outline: 1px solid rgba(255, 214, 120, 0.7); outline-offset: 2px; }
+.sea-shell[hidden] { display: none; }

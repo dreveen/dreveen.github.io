@@ -551,7 +551,7 @@
   }
 
   // ---------------------------------------------------------------- shells and a starfish
-  function spiral(x, z, S, pal, rot, lay) {
+  function spiral(x, z, S, pal, rot, lay, gold) {
     const pts = [], N = 70, turns = 3.2;
     for (let i = 0; i <= N; i++) {
       const t = i / N, th = t * turns * TAU, A = 0.42 * Math.pow(1 - t, 0.9);
@@ -562,8 +562,8 @@
         const band = 0.5 + 0.5 * Math.sin(u * 70);
         const dark = Math.sin(v * TAU * 5 + u * 40) > 0.8 ? 0.7 : 1;
         const c = rgb(pal[0], pal[1], u);
-        const m = (0.78 + 0.22 * band) * dark;
-        return [c[0] * m, c[1] * m, c[2] * m, 0, 0.8];
+        const m = gold ? 0.72 + 0.28 * band : (0.78 + 0.22 * band) * dark;
+        return [c[0] * m, c[1] * m, c[2] * m, gold ? 0.2 : 0, gold ? 1 : 0.8];   // gold keeps its own glow under the blue water
       },
       wu: 4, wv: 4, pt: 0.03,
     });
@@ -1013,7 +1013,24 @@
   put(pipes(1.2, -7.5, LITE ? 4 : 6, 1.5, [0.95, 0.55, 0.2]), 4);
   put(pipes(-8, -1, LITE ? 4 : 6, 1.3, [0.85, 0.2, 0.3]), 4);
   if (!LITE) put(pipes(8.8, -13, 7, 1.8, [0.95, 0.6, 0.15]), 4);
-  put(spiral(-2.6, 2.3, 0.9, [C("#ffe6cf"), C("#e8a06a")], 0.6, 1.25), 3);
+  // the golden spiral shell: the way into the hidden followers page
+  const goldShell = spiral(0.1, 3.6, 1.15, [C("#c77c00"), C("#ffc21f")], 0.5, 1.2, true);
+  scene.add(at(goldShell, 5.5, 3.5));
+  const goldGlint = glow([[goldShell.position.x, goldShell.position.y + 0.35, goldShell.position.z + 0.2]], "#ffab1f", 1.9, { i: 0 });
+  scene.add(goldGlint);
+  const shellLink = document.querySelector(".sea-shell");
+  const shellAt = new THREE.Vector3();
+  function placeShellLink(t) {   // an invisible real link that follows the shell on screen (works with mouse, touch and keyboard)
+    if (!shellLink) return;
+    shellAt.copy(goldShell.position);
+    shellAt.y += 0.15;
+    shellAt.project(camera);
+    shellLink.style.left = ((shellAt.x + 1) / 2) * canvas.clientWidth + "px";
+    shellLink.style.top = ((1 - shellAt.y) / 2) * canvas.clientHeight + "px";
+    shellLink.hidden = t < 6;
+  }
+
+  put(spiral(-2.6, 2.3, 0.9,[C("#ffe6cf"), C("#e8a06a")], 0.6, 1.25), 3);
   put(spiral(7.6, 1.8, 0.65, [C("#fff0e0"), C("#d98aa0")], 2.4, 1.4), 3);
   put(spiral(-11.5, 0.5, 0.7, [C("#f6e8d0"), C("#b98a5a")], 1.2, 1.3), 3);
   put(scallop(1.6, 3, 0.8, 1.9, C("#ffb08a"), C("#ff6f5a")), 3);
@@ -1134,7 +1151,10 @@
     py += (ty - py) * Math.min(dt * 2, 1);
     camera.position.set(camBase.x + px * 1.0 + Math.sin(t * 0.12) * 0.5, camBase.y - py * 0.5 + Math.sin(t * 0.17) * 0.2, camBase.z);
     camera.lookAt(look);
+    const over = shellLink && shellLink.matches(":hover, :focus-visible") ? 1 : 0;
+    goldGlint.I.value = smooth((t - 7) / 2) * (0.22 + 0.12 * Math.sin(t * 1.8) + 0.4 * over);
     renderer.render(scene, camera);
+    placeShellLink(t);
   }
 
   let start = performance.now(), last = start, slowAcc = 0, slowN = 0;
