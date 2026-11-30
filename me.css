@@ -199,3 +199,9 @@ html.has-moon body.me:not(.entered) .gate-star, html.has-moon body.me:not(.enter
 @media (max-width: 860px) {
   .me-block .me-art-fig, .me-block.fr .me-art-fig { float: none; width: 100%; max-width: 340px; margin: 0 auto 28px; }
 }
+
+/* a quiet way out: a microscopic dot of sea light under the paragraph about tranquillity leads to the seabed */
+.me-tide { display: block; width: 28px; height: 28px; margin: -14px 0 10px; position: relative; }
+.me-tide::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: #7fe6e0; box-shadow: 0 0 6px 1px rgba(127, 230, 224, 0.55); opacity: 0.55; transition: transform 0.5s ease, opacity 0.5s ease; }
+.me-tide:hover::after, .me-tide:focus-visible::after { opacity: 1; transform: scale(2.2); }
+.me-tide:focus-visible { outline: none; }

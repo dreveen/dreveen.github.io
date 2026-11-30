@@ -1695,3 +1695,43 @@ html[lang="it"] .fd-en, html:not([lang="it"]) .fd-it { display: none; }
 .fd-def dt { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--gold-hi); }
 .fd-def dd { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.75; }
 @media (max-width: 640px) { .fd-def > div { grid-template-columns: 1fr; } .fd-table td:first-child { white-space: normal; } }
+
+/* ---------- Seabed page (hidden, reached from "Beyond what you see") ---------- */
+html[data-bg="ocean"] { background: #000; }
+html[data-bg="ocean"] body::before { display: none; }
+.bg-ocean { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+html[data-bg="ocean"] main { text-shadow: 0 1px 14px rgba(0,0,0,.7); }
+/* ---------- readability over the 3D backgrounds, site wide ---------- */
+/* soft dark halo behind the text of the inner pages, so it stays readable over the rose, the cars, the sea... */
+main.page .eyebrow, main.page .display, main.page .lead, main.page .fd-p, main.page .fd-note, main.page .fd-def dt, main.page .fd-def dd, main.page .section-title {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 22px rgba(4, 2, 4, 0.9);
+}
+/* the top bar fades from dark to clear before the page is scrolled, so logo and menu never fight with the scene */
+.site-nav:not(.scrolled)::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 44px); z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 2, 4, 0.72), rgba(5, 2, 4, 0));
+}
+/* narrow screens: a light veil behind running text */
+@media (max-width: 760px) {
+  main.page .fd-p, main.page .fd-note { background: linear-gradient(90deg, rgba(5, 2, 4, 0.5), rgba(5, 2, 4, 0.28)); padding: 10px 12px; border-radius: 6px; }
+}
+/* home, narrow or tall screens: the rose is centred and its stem would run behind the text, so below the flower the 3D layer fades out */
+@media (max-aspect-ratio: 23/20) {
+  html[data-page="home"] .bg-rose {
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.3) 52%, rgba(0, 0, 0, 0.16) 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.3) 52%, rgba(0, 0, 0, 0.16) 100%);
+  }
+}
+html[data-page="home"] .hero .eyebrow, html[data-page="home"] .hero .display, html[data-page="home"] .hero .role, html[data-page="home"] .hero .lead {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 22px rgba(4, 2, 4, 0.9);
+}
+/* seabed: only the sea, no menu, no scrolling */
+html[data-bg="ocean"] { background: #010910; }
+html[data-bg="ocean"] body { overflow: hidden; }
+html[data-bg="ocean"] .site-nav, html[data-bg="ocean"] footer, html[data-bg="ocean"] .quote { display: none; }
+html[data-bg="ocean"] main.sea { position: fixed; inset: 0; padding: 0; margin: 0; max-width: none; min-height: 0; pointer-events: none; }
+.sea-back { position: absolute; top: max(18px, env(safe-area-inset-top)); left: 20px; pointer-events: auto; padding: 10px; font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; text-decoration: none; color: #bfe6f2; opacity: 0.45; transition: opacity 0.4s ease; }
+.sea-back:hover, .sea-back:focus-visible { opacity: 1; }
+.sea-line { position: absolute; left: 30px; bottom: max(26px, env(safe-area-inset-bottom)); margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1rem, 1.8vw, 1.35rem); color: #d9f3fb; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95); }
+/* gold gradient text is clipped to its background: a text-shadow would paint over it and muddy it */
+.metal, main.page .display .metal, main.page .section-title .metal { text-shadow: none; }
