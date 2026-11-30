@@ -356,7 +356,7 @@
   }
   // ===SCENE===
   // ================================================================ the sea
-  const LITE = Math.min(window.innerWidth, window.innerHeight) < 600;
+  const LITE = Math.min(window.screen.width, window.screen.height) < 600;   // real phones only, not small windows
   const PORTRAIT = window.innerHeight > window.innerWidth * 1.1;
   const FX = PORTRAIT ? 0.5 : 1;          // narrow screens: pull everything towards the centre
   const scene = new THREE.Scene();
@@ -769,7 +769,7 @@
     return g;
   }
   const jelly = [
-    { g: makeJelly(16, 4, 3.2), x: 2.6, y: 0.3, z: 3, ph: 0, start: 2.5, dur: 6 },
+    { g: makeJelly(16, 4, 2.8), amp: 0.5, x: 2.6, y: -0.1, z: 3, ph: 0, start: 2.5, dur: 6 },
     // little ones far away, to give the water depth
     { g: makeJelly(8, 3, 0.9), x: 9.5, y: 2.6, z: -13, ph: 4.0, start: 6, dur: 5 },
     ...(LITE ? [] : [{ g: makeJelly(8, 3, 0.7), x: -2.5, y: 3.2, z: -18, ph: 1.3, start: 7, dur: 5 },
@@ -1092,7 +1092,7 @@
     for (const j of jelly) {
       const s = Math.sin(t * 2.3 + j.ph);
       j.g.bell.scale.set(1 - 0.05 * s, 1 + 0.09 * s, 1 - 0.05 * s);
-      j.g.position.set(j.x * FX + 1.6 * Math.sin(t * 0.13 + j.ph), j.y + 0.8 * Math.sin(t * 0.25 + j.ph) + 0.2 * s, j.z);
+      j.g.position.set(j.x * FX + 1.6 * Math.sin(t * 0.13 + j.ph), j.y + (j.amp || 0.8) * Math.sin(t * 0.25 + j.ph) + 0.2 * s, j.z);
       j.g.rotation.set(0.08 * Math.sin(t * 0.3 + j.ph), t * 0.08, 0.1 * Math.sin(t * 0.27 + j.ph));
     }
 

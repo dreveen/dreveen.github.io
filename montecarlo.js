@@ -853,5 +853,5 @@
     render((now - start) / 1000, dt);
   }
   if (still) render(30, 0);
-  else requestAnimationFrame(frame);
+  else setTimeout(() => { start = last = performance.now(); requestAnimationFrame(frame); }, 1400);   // text first, then the heavy 3D
 })();
